@@ -1,45 +1,64 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, {useEffect, useState} from 'react';
+import {Linking} from 'react-native';
+import NfcManager from 'react-native-nfc-manager';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import BinScreen from './src/screens/BinScreen';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+import {BinData} from './src/types/bin';
+import {getBinById} from './src/services/binService';
+import {extractBinId} from './src/utils/deepLink';
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+export default function App() {
+  const [bin, setBin] = useState<BinData | null>(null);
+
+  const processUrl = (url: string) => {
+    console.log('URL RECIBIDA:', url);
+
+    const id = extractBinId(url);
+
+    if (!id) {
+      return;
+    }
+
+    const foundBin = getBinById(id);
+
+    if (foundBin) {
+      console.log('BASURERO DETECTADO:', id);
+      setBin(foundBin);
+    } else {
+      console.log('BASURERO NO ENCONTRADO:', id);
+    }
+  };
+
+  useEffect(() => {
+    NfcManager.start()
+      .then(() => {
+        console.log('✅ NFC iniciado');
+      })
+      .catch(error => {
+        console.error('❌ Error NFC:', error);
+      });
+
+    Linking.getInitialURL().then(url => {
+      console.log('INITIAL URL:', url);
+
+      if (url) {
+        processUrl(url);
+      }
+    });
+
+    const subscription = Linking.addEventListener(
+      'url',
+      ({url}) => {
+        console.log('EVENT URL:', url);
+        processUrl(url);
+      },
+    );
+
+    return () => {
+      subscription.remove();
+    };
+  }, []);
+
+  return <BinScreen bin={bin} />;
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
