@@ -1,3 +1,4 @@
+
 import React, {useEffect, useState} from 'react';
 import {Linking} from 'react-native';
 import NfcManager from 'react-native-nfc-manager';
@@ -11,26 +12,24 @@ import {extractBinId} from './src/utils/deepLink';
 export default function App() {
   const [bin, setBin] = useState<BinData | null>(null);
 
-  const processUrl = (url: string) => {
-    console.log('URL RECIBIDA:', url);
-
-    const id = extractBinId(url);
-
-    if (!id) {
-      return;
-    }
-
-    const foundBin = getBinById(id);
-
-    if (foundBin) {
-      console.log('BASURERO DETECTADO:', id);
-      setBin(foundBin);
-    } else {
-      console.log('BASURERO NO ENCONTRADO:', id);
-    }
-  };
-
   useEffect(() => {
+    const processUrl = (url: string) => {
+      console.log('URL RECIBIDA:', url);
+
+      const id = extractBinId(url);
+
+      if (!id) return;
+
+      const foundBin = getBinById(id);
+
+      if (foundBin) {
+        console.log('BASURERO DETECTADO:', id);
+        setBin(foundBin);
+      } else {
+        console.log('BASURERO NO ENCONTRADO:', id);
+      }
+    };
+
     NfcManager.start()
       .then(() => {
         console.log('✅ NFC iniciado');

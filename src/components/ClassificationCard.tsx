@@ -6,15 +6,15 @@ import {
 } from 'react-native';
 
 type Props = {
-  residuo?: string;
-  contenedor?: string;
-  confianza?: number;
+  residue?: string;
+  container?: string;
+  confidence?: number;
 };
 
 export default function ClassificationCard({
-  residuo = 'Sin clasificar',
-  contenedor = '-',
-  confianza = 0,
+  residue = 'Sin clasificar',
+  container = '-',
+  confidence = 0,
 }: Props) {
   return (
     <View style={styles.container}>
@@ -23,15 +23,15 @@ export default function ClassificationCard({
       </Text>
 
       <Text style={styles.text}>
-        Residuo detectado: {residuo}
+        Residuo detectado: {residue}
       </Text>
 
       <Text style={styles.text}>
-        Depositar en: {contenedor}
+        Depositar en: {container}
       </Text>
 
       <Text style={styles.text}>
-        Confianza: {confianza}%
+        Confianza: {confidence}%
       </Text>
     </View>
   );

@@ -1,6 +1,6 @@
 export type BinData = {
   id: string;
   name: string;
-  color: string;
+  status: string;
   location: string;
 };

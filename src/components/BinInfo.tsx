@@ -1,3 +1,4 @@
+
 import React from 'react';
 import {
   StyleSheet,
@@ -6,22 +7,20 @@ import {
 } from 'react-native';
 
 type Props = {
-  id: string;
-  name: string;
-  color: string;
-  location: string;
+  id?: string;
+  name?: string;
+  status?: string;
+  location?: string;
 };
 
-const getColorStyle = (color: string) => {
-  switch (color.toLowerCase()) {
-    case 'verde':
+const getColorStyle = (status: string): string => {
+  switch (status.trim().toLowerCase()) {
+    case 'vacía':
+    case 'vacia':
       return '#2E7D32';
 
-    case 'blanco':
-      return '#616161';
-
-    case 'negro':
-      return '#000000';
+    case 'llena':
+      return '#D32F2F';
 
     default:
       return '#1976D2';
@@ -29,16 +28,18 @@ const getColorStyle = (color: string) => {
 };
 
 export default function BinInfo({
-  id,
-  name,
-  color,
-  location,
+  id = 'Sin ID',
+  name = 'Contenedor',
+  status = 'Desconocido',
+  location = 'Ubicación no disponible',
 }: Props) {
-  const badgeColor = getColorStyle(color);
+  const badgeColor = getColorStyle(status);
 
   return (
     <View style={styles.container}>
+
       <View style={styles.header}>
+
         <Text style={styles.icon}>
           🗑️
         </Text>
@@ -56,12 +57,14 @@ export default function BinInfo({
         <View
           style={[
             styles.badge,
-            {backgroundColor: badgeColor},
-          ]}>
+            { backgroundColor: badgeColor },
+          ]}
+        >
           <Text style={styles.badgeText}>
-            {color}
+            {status}
           </Text>
         </View>
+
       </View>
 
       <View style={styles.footer}>
@@ -69,6 +72,7 @@ export default function BinInfo({
           Contenedor: {id}
         </Text>
       </View>
+
     </View>
   );
 }
@@ -79,7 +83,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 18,
-    marginBottom: 16,
 
     shadowColor: '#000',
     shadowOpacity: 0.08,

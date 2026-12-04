@@ -1,17 +1,17 @@
 export const bins = {
   BIN001: {
     name: 'Biblioteca',
-    color: 'Verde',
+    status: 'Llena',
     location: 'Bloque A',
   },
   BIN002: {
     name: 'Cafetería',
-    color: 'Blanco',
+    status: 'Vacía',
     location: 'Bloque B',
   },
   BIN003: {
     name: 'Laboratorio',
-    color: 'Negro',
+    status: 'Vacía',
     location: 'Bloque C',
   },
 };
